@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Neuron Lab · Digit Recognizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Deep Learning · End-to-End Pipeline</div>
+  <h1>Neuron Lab — Digit Recognizer</h1>
+  <div class="sub">
+    A real feed-forward neural network — <code>64 inputs → 12 ReLU hidden neurons → 10 Softmax outputs</code> —
+    trained live in your browser with cross-entropy loss and gradient descent. Draw a digit, train the network, then test it.
+  </div>
+
+  <div class="pipeline" id="pipeline">
+    <div class="pstep" data-s="data">1·Data</div>
+    <div class="pstep" data-s="tensor">2·Tensors</div>
+    <div class="pstep" data-s="forward">3·Forward Pass</div>
+    <div class="pstep" data-s="loss">4·Loss</div>
+    <div class="pstep" data-s="optim">5·Optimizer</div>
+    <div class="pstep" data-s="epoch">6·Epochs</div>
+    <div class="pstep" data-s="predict">7·Predict</div>
+  </div>
+
+  <div class="grid2">
+
+    <div class="card">
+      <h2>Draw a digit</h2>
+      <div class="desc">Click/drag on the 8×8 grid to paint pixels — this becomes the input tensor.</div>
+      <div id="canvasGrid"></div>
+      <div class="btnrow">
+        <button id="clearBtn">Clear</button>
+        <button id="predictBtn" class="primary">Predict →</button>
+      </div>
+      <div class="statline" id="predictStat">Train the network first.</div>
+
+      <div class="neurons" id="neuronRow"></div>
+      <div class="desc" style="text-align:center;margin-top:2px;">hidden-layer activations (ReLU output)</div>
+    </div>
+
+    <div class="card">
+      <h2>Train the network</h2>
+      <div class="desc">Runs full-batch gradient descent on ~150 generated digit samples for 250 epochs.</div>
+      <div class="btnrow" style="margin-bottom:14px;">
+        <button id="trainBtn" class="primary">Train Model</button>
+      </div>
+      <svg viewBox="0 0 320 140" id="lossChart"></svg>
+      <div class="statline" id="trainStat">Loss curve will appear here.</div>
+
+      <div style="margin-top:18px;">
+        <div class="desc" style="margin-bottom:6px;">Output probabilities (Softmax)</div>
+        <svg viewBox="0 0 320 150" id="probChart"></svg>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    Pipeline mapped to code: <b>Data</b> → hand-built digit templates + noise variants &nbsp;|&nbsp;
+    <b>Tensors</b> → flattened 64-value pixel arrays &nbsp;|&nbsp;
+    <b>Forward pass</b> → <code>z1=X·W1+b1, a1=ReLU(z1), z2=a1·W2+b2, a2=Softmax(z2)</code> &nbsp;|&nbsp;
+    <b>Loss</b> → cross-entropy &nbsp;|&nbsp;
+    <b>Optimizer</b> → gradient descent updates on W1,W2,b1,b2.
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
